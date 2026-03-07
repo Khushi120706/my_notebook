@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Login</title>
+<style>
+    body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.form-box{
+    background:white;
+    padding:40px;
+    border-radius:10px;
+    width:320px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#667eea;
+    border:none;
+    color:white;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#5a67d8;
+}
+
+.link{
+    text-align:center;
+    margin-top:10px;
+}
+
+.error{
+    color:red;
+    text-align:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="form-box">
+
+<h2>Login</h2>
+
+{% if messages %}
+{% for message in messages %}
+<p class="error">{{ message }}</p>
+{% endfor %}
+{% endif %}
+
+<form method="post">
+{% csrf_token %}
+
+<input type="text" name="username" placeholder="Username">
+<input type="password" name="password" placeholder="Password">
+
+<button type="submit">Login</button>
+
+</form>
+
+<div class="link">
+<a href="/accounts/register/">Create Account</a>
+</div>
+
+</div>
+
+</body>
+</html>
