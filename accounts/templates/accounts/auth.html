@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Auth</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(135deg,#1e0f5c,#3a1cc9);
+}
+
+/* Book */
+.book{
+    width:360px;
+    height:480px;
+    perspective:2000px;
+    position:relative;
+}
+
+/* Cover */
+.cover{
+    position:absolute;
+    width:100%;
+    height:100%;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.1);
+    border-radius:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+    transform-origin:left;
+    transition:1s, background 0.3s;
+    z-index:5;
+}
+
+.cover:hover{
+    background: rgba(255,255,255,0.2);
+}
+
+.book.open .cover{
+    transform: rotateY(-180deg);
+}
+
+/* Pages */
+.pages{
+    width:100%;
+    height:100%;
+    position:absolute;
+    transform-style:preserve-3d;
+    transition:1s;
+}
+
+.book.flip .pages{
+    transform: rotateY(180deg);
+}
+
+.page{
+    position:absolute;
+    width:100%;
+    height:100%;
+    padding:30px;
+    border-radius:20px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    backface-visibility:hidden;
+    color:white;
+}
+
+.back{
+    transform: rotateY(180deg);
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+}
+
+/* Button */
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#fff;
+    color:#3a1cc9;
+    font-weight:600;
+    cursor:pointer;
+}
+
+.switch{
+    margin-top:10px;
+    background:transparent;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+.error{
+    color:#ffb3b3;
+    text-align:center;
+    margin-bottom:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="book" id="book">
+
+    <!-- Cover -->
+    <div class="cover" id="cover" onclick="toggleBook()">
+        ✨ Open your notebook
+    </div>
+
+    <div class="pages">
+
+        <!-- LOGIN -->
+        <div class="page">
+            <h2>Login</h2>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <p class="error">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+
+            <form method="post" action="/accounts/login/">
+                {% csrf_token %}
+                <input type="text" name="username" placeholder="Username">
+                <input type="password" name="password" placeholder="Password">
+                <button type="submit">Login</button>
+            </form>
+
+            <button class="switch" onclick="flip()">Create Account →</button>
+        </div>
+
+        <!-- REGISTER -->
+        <div class="page back">
+            <h2>Register</h2>
+
+            <form method="post" action="/accounts/register/">
+                {% csrf_token %}
+                <input type="text" name="username" placeholder="Username">
+                <input type="email" name="email" placeholder="Email">
+                <input type="password" name="password" placeholder="Password">
+                <button type="submit">Register</button>
+            </form>
+
+            <button class="switch" onclick="closeBook()">← Back</button>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const book = document.getElementById("book");
+const cover = document.getElementById("cover");
+
+// Open / Close
+function toggleBook(){
+    book.classList.toggle("open");
+
+    if(book.classList.contains("open")){
+        cover.innerText = "✨ Close your notebook";
+    } else {
+        cover.innerText = "✨ Open your notebook";
+    }
+}
+
+// Flip pages
+function flip(){
+    book.classList.toggle("flip");
+}
+
+// Close book
+function closeBook(){
+    book.classList.remove("flip");
+    book.classList.remove("open");
+    cover.innerText = "✨ Open your notebook";
+}
+
+// Auto open register page
+window.onload = function() {
+    if (window.location.pathname.includes("register")) {
+        book.classList.add("open","flip");
+        cover.innerText = "✨ Close your notebook";
+    }
+}
+
+// Outside click close
+document.addEventListener("click", function(e){
+    if (!book.contains(e.target)) {
+        closeBook();
+    }
+});
+
+// ESC close
+document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") {
+        closeBook();
+    }
+});
+</script>
+
+</body>
+</html>

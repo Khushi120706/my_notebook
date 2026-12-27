@@ -1,22 +1,20 @@
 {% extends "base.html" %}
 {% block content %}
 
-<div id="updateForm">
-    <form method = "POST">
-        {% csrf_token %}
-        <label for="inputText4" class="form-label"><strong>Title:</strong></label>
-        {{form.heading}}
-        <br>
+<div class="glass mt-3">
 
-            <label for="exampleFormControlTextarea1" class="form-label"><strong>Notes:</strong></label>
-            {{form.text}}
-            <br>
-         
+<form method="POST">
+    {% csrf_token %}
 
-            <input class="btn btn-primary" type="submit" style = "width: 100%" value = "Save">
-            <!-- <input class="btn btn-danger" type="submit" style = "width: 100%" value = "Delete">
-            <input class="btn btn-primary" type="" style = "width: 100%" value = "Cancel"> -->
-    </form>
+    <label>Title</label>
+    {{ form.heading }}
+
+    <label class="mt-2">Notes</label>
+    {{ form.text }}
+
+    <button class="btn btn-dark w-100 mt-3">Save</button>
+</form>
 
 </div>
+
 {% endblock %}
